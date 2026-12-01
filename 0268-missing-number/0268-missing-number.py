@@ -1,18 +1,27 @@
-class Solution(object):
+# class Solution(object):
+#     def missingNumber(self, nums):
+       
+#        n = len(nums)
+
+#        for i in range(n+1):
+#            found = False
+
+#            for j in range(n):
+#               if nums[j] == i:
+#                 found = True
+#                 break
+
+#            if found == False:
+#                 return i    
+
+class Solution:
     def missingNumber(self, nums):
-           n = len(nums)
 
-           for i in range(n + 1):
-              if i not in nums:
-                return i
+        n = len(nums)
 
-    #     n = len(nums)
-    #  Expected Sum - Actual Sum = Missing Number
-    # n(n+1)
-    # _______
-    #   2
-    #     expected = n * (n + 1) // 2
-    #     actual = sum(nums)
+        expected_sum = n * (n + 1) // 2
 
-    #     return expected - actual
-	# ​
+        actual_sum = sum(nums)
+
+        return expected_sum - actual_sum
+               
