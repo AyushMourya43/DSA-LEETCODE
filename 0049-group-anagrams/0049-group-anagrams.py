@@ -1,16 +1,21 @@
 class Solution(object):
     def groupAnagrams(self, strs):
        
-       groups = {}
+      # Empty dictionary banayi
+        groups = {}
 
-       for word in strs:
+        # Har word ke liye
+        for word in strs:
 
-         key = "".join(sorted(word))
+            # Word ko sort karke string bana di
+            key = "".join(sorted(word))
 
-         if key not in groups:
-            groups[key] = []
+            # Agar key pehle se nahi hai to empty list banao
+            if key not in groups:
+                groups[key] = []    
 
-         groups[key].append(word)
+            # Word ko us group me add karo
+            groups[key].append(word)
 
-       return list(groups.values())
-
+        # Sirf groups ki values return kar do
+        return list(groups.values())
