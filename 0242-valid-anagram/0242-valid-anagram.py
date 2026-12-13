@@ -1,27 +1,15 @@
 class Solution(object):
     def isAnagram(self, s, t):
-        # return sorted(s) == sorted(t)
-
-        # its brute force
-
-        # now optimal with hasmap
-
-        if len(s) != len(t):
-            return False
-
-        count ={}    
+        
+        freq_s = {}
+        freq_t = {}
 
         for ch in s:
-            count[ch] = count.get(ch,0)+1
-
+            freq_s[ch] = freq_s.get(ch,0) +1
         for ch in t:
-            if ch not in count:
-                return False
+            freq_t[ch] = freq_t.get(ch,0) +1
 
-            count[ch] -= 1
-
-            if count[ch] < 0:
-                return False
-
-        return True                  
-
+        if freq_s == freq_t:
+            return True
+        else :
+            return False
