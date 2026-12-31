@@ -7,7 +7,7 @@ class Solution(object):
             if num in seen:
                 return True
             seen.add(num)
-        return False        
+        return False
         
     #    for i in range(len(nums)):
     #      for j in range(i+1,len(nums)):
