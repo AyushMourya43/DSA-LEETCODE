@@ -2,15 +2,14 @@ class Solution(object):
     def twoSum(self, nums, target):
        
        n = len(nums)
-       seen = {}
+       seen ={}
 
-       for i in range(0,n):
-          need = target - nums[i]
+       for i in range(n):
+        need = target - nums[i]
 
-          if need in seen:
-            return[seen[need],i]
-
-          seen[nums[i]]=i 
+        if need in seen:
+            return [seen[need],i] # seen of need konse index p h 
+        seen[nums[i]] = i # ye value is index p store krdo 
 
 # brute force
 #  for i in range(len(nums)):
