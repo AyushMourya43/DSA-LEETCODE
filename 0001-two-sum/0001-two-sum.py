@@ -8,7 +8,7 @@ class Solution(object):
         need = target - nums[i]
 
         if need in seen:
-            return [seen[need],i] # seen of need konse index p h 
+            return [seen[need],i] # seen m need konse index p h 
         seen[nums[i]] = i # ye value is index p store krdo 
 
 # brute force
