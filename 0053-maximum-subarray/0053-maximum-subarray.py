@@ -1,23 +1,18 @@
-class Solution(object):
+class Solution:
     def maxSubArray(self, nums):
-        
-        current = nums[0]
-        maximum = nums[0]
 
-        for i in range(1,len(nums)):
+        curr_sum = 0
+        max_sum = nums[0]
 
-            current = max(nums[i] , current+nums[i])
-            maximum = max(current , maximum)
+        for num in nums:
 
-        return maximum    
-        # brute force
-        # maximum = nums[0]
-        
-        # for i in range(len(nums)):
-        #     current = 0
+            curr_sum += num
 
-        #     for j in range(i,len(nums)):
-        #         current += nums[j]
-        #         maximum = max(maximum , current)
+            # Maximum sum update karo
+            max_sum = max(max_sum, curr_sum)
 
-        # return maximum        
+            # Agar current sum negative hai toh reset
+            if curr_sum < 0:
+                curr_sum = 0
+
+        return max_sum
