@@ -1,13 +1,15 @@
 class Solution(object):
     def threeSum(self, nums):
+
         nums.sort()
-        ans = []
+
         n = len(nums)
+        ans = []
 
-        for i in range(n - 2):
+        for i in range(n):
 
-            # Duplicate i skip karo
-            if i > 0 and nums[i] == nums[i - 1]:
+            # Duplicate fixed number skip karo
+            if i > 0 and nums[i] == nums[i-1]:
                 continue
 
             left = i + 1
@@ -18,23 +20,22 @@ class Solution(object):
                 total = nums[i] + nums[left] + nums[right]
 
                 if total == 0:
+
                     ans.append([nums[i], nums[left], nums[right]])
 
                     left += 1
                     right -= 1
 
-                    # Left duplicates skip karo
-                    while left < right and nums[left] == nums[left - 1]:
+                    # Duplicate left values skip karo
+                    while left < right and nums[left] == nums[left-1]:
                         left += 1
 
-                    # Right duplicates skip karo
-                    while left < right and nums[right] == nums[right + 1]:
+                    # Duplicate right values skip karo
+                    while left < right and nums[right] == nums[right+1]:
                         right -= 1
-
 
                 elif total < 0:
                     left += 1
-
 
                 else:
                     right -= 1
